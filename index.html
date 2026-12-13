@@ -152,7 +152,7 @@ a{color:inherit}
 .hud{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .hud *{fill:none;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .hud .hud-dot,.hud .hud-end{fill:#fff;stroke:none}
-.hud-label{position:absolute;left:calc(1300 / 1927 * 100%);top:calc(760 / 657 * 100% + 10px);display:grid;gap:4px;color:#fff;font:500 12px/1.25 var(--mono);white-space:nowrap;text-shadow:0 1px 8px rgb(0 0 0 / .5)}
+.hud-label{position:absolute;left:calc(1180 / 1927 * 100%);top:calc(760 / 657 * 100% + 10px);display:grid;gap:4px;color:#fff;font:500 12px/1.25 var(--mono);white-space:nowrap;text-shadow:0 1px 8px rgb(0 0 0 / .5)}
 .hud-label b{font:500 clamp(16px,1.25vw,24px)/1 var(--mono)}
 .hud-label span{opacity:.82}
 .motion .car-fly .hud-line{stroke-dasharray:1;stroke-dashoffset:1}
@@ -162,12 +162,14 @@ a{color:inherit}
 .motion .car-fly.on .hud-line{stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.65,0,.25,1) 1.25s}
 .motion .car-fly.on .hud-end{opacity:1;transition:opacity .2s 1.8s}
 .motion .car-fly.on .hud-label{clip-path:inset(0 0 0 0);transition:clip-path .55s steps(14) 1.85s}
-@media (max-width:900px){.hud,.hud-label{display:none}}
+/* phones: the car is wider than the screen, so the callout turns left and the label sits under the front of the car */
+.hud .hud-m{display:none}
+@media (max-width:600px){.hud .hud-d{display:none}.hud .hud-m{display:inline}.hud-label{left:calc(330 / 1927 * 100%);gap:3px;font-size:10px}.hud-label b{font-size:14px}}
 .rv-car{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 @media (max-width:600px){.car-fly{--fs:17.5vw}.car-box{width:132vw;right:-30vw;top:calc(112px + var(--fs) * .55)}}
 </style>
 <div class="car-fly" id="car-fly" aria-hidden="true">
-  <div class="car-lean" id="car-lean"><div class="car-box"><div class="car-shadow"></div><svg class="hud" viewBox="0 0 1927 657" overflow="visible" aria-hidden="true"><circle class="hud-ring" cx="905" cy="548" r="11"/><circle class="hud-dot" cx="905" cy="548" r="3.5"/><polyline class="hud-line" pathLength="1" points="912,557 1070,760 1660,760"/><circle class="hud-end" cx="1660" cy="760" r="4"/></svg><div class="hud-label" aria-hidden="true"><b>[ 908/03 ]</b><span>CAR 15 &#8212; N&Uuml;RBURGRING 1970</span><span>DRIVER &#8212; IN FRONT</span></div><img class="car-img" id="car-img" src="img/race-car.webp" width="1927" height="657" alt="" decoding="async"></div></div>
+  <div class="car-lean" id="car-lean"><div class="car-box"><div class="car-shadow"></div><svg class="hud" viewBox="0 0 1927 657" overflow="visible" aria-hidden="true"><circle class="hud-ring" cx="905" cy="548" r="11"/><circle class="hud-dot" cx="905" cy="548" r="3.5"/><polyline class="hud-line hud-d" pathLength="1" points="912,557 1050,760 1500,760"/><circle class="hud-end hud-d" cx="1500" cy="760" r="4"/><polyline class="hud-line hud-m" pathLength="1" points="898,557 760,760 330,760"/><circle class="hud-end hud-m" cx="330" cy="760" r="4"/></svg><div class="hud-label" aria-hidden="true"><b>[ 908/03 ]</b><span>CAR 15 &#8212; N&Uuml;RBURGRING 1970</span><span>DRIVER &#8212; IN FRONT</span></div><img class="car-img" id="car-img" src="img/race-car.webp" width="1927" height="657" alt="" decoding="async"></div></div>
   <canvas class="rv-car" id="rv-car" data-src="img/race-car-schematic.webp"></canvas>
 </div>
 
@@ -212,6 +214,7 @@ main :is(h1,h2,h3,h4,p,li,dt,dd,a,button,label,legend,figcaption,blockquote,inpu
 <!-- Race, continued: automation floats over the darkened photo -->
 <style>
 .auto{padding:38vh var(--g) 38vh;font-family:var(--any);text-shadow:0 1px 18px rgb(0 0 0 / .35)}
+@media (max-width:900px){.auto{padding-top:12vh}}
 .stripes{display:grid;gap:6px;width:min(420px,60vw)}
 .stripes i{display:block;height:14px;background:var(--yel);transform-origin:left}
 .stripes i+i{height:6px;width:72%;background:#fff}
