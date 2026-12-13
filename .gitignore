@@ -1,0 +1,6 @@
+# kept locally, not part of the site
+_unused/
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

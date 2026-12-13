@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make it Real</title>
+<meta name="claude:search" content="Agency homepage for Make it Real, a small-business studio for websites and automation. The text floats over one fixed full-screen background that holds still and then slides up to the next image as each new section arrives: a 1970s racing photo that prints itself in, a George Stubbs painting of a hunter under an oak, viewed close up, and a full-screen Hokusai waterfall print under clean minimal type in a paper box with a grid that bends around the cursor. Ends with a contact form whose look and background change to the style the visitor picks.">
+<meta name="description" content="Websites and automation. California and online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23161616'/%3E%3Crect x='5' y='12' width='6' height='6' fill='%23F2C12E'/%3E%3Crect x='12' y='12' width='6' height='6' fill='%23B08F55'/%3E%3Crect x='19' y='12' width='6' height='6' fill='%232E4A72'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400..800&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Make it Real: text floats over one fixed background that holds still, then slides up to the next image as each section arrives.
+   Race:      1970s endurance-race poster x Swiss grotesque. Inter Tight (Helvetica-style bold). Ink #121212, white, racing yellow #F2C12E.
+   Heritage: George Stubbs oil painting x Caslon. Bottle green #1F3A2F, parchment #EFE6D3, brass #B08F55.
+   Print:     Hokusai woodblock x Swiss minimal. Geist. Paper #F5F3EE, ink #1B1B1B, Hokusai indigo #2E4A72.
+   Frame bits (logo, contact headline, footer): Archivo. Racing yellow and Hokusai indigo sit opposite each other. */
+:root{--bone:#ECE8E1;--ink:#161616;
+--rink:#121212;--rmu:#C9C7C1;--yel:#F2C12E;
+--grn:#1F3A2F;--parch:#EFE6D3;--pmu:#C9C0AA;--brass:#B08F55;
+--paper:#F5F3EE;--pink:#1B1B1B;--pmut:#6E6A63;--indigo:#2E4A72;--hair:#DAD6CD;
+--frame:"Archivo","Archivo Variable",system-ui,sans-serif;
+--mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+--any:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+--casD:"Libre Caslon Display",Georgia,serif;--casT:"Libre Caslon Text",Georgia,serif;
+--geist:"Geist","Geist Variable",system-ui,sans-serif;
+--g:max(5vw,16px);--col:min(50vw,760px);color-scheme:light;
+--out:cubic-bezier(.2,.7,.2,1);--inout:cubic-bezier(.65,0,.25,1);--spring:cubic-bezier(.34,1.45,.64,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--rink);color:#fff;font:17px/1.55 var(--frame);overflow-x:clip}
+h1,h2,h3,h4,h5,p,ol,ul{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
+</head>
+<body>
+
+<!-- Header: transparent, reads light or dark from the image behind it -->
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;height:68px;padding:0 var(--g);color:#fff;transition:color .3s}
+.hd[data-tone=dark] .logo,.hd[data-tone=dark] nav a{text-shadow:0 1px 10px rgb(0 0 0 / .45)}
+.hd[data-tone=light]{color:var(--ink)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-stretch:75%;font-size:22px;white-space:nowrap}
+.mark{display:flex;gap:3px}
+.mark i{width:9px;height:9px}
+.mark i:nth-child(1){background:var(--yel)}.mark i:nth-child(2){background:var(--brass)}.mark i:nth-child(3){background:var(--indigo)}
+.hd nav{display:flex;gap:28px;margin-left:auto}
+.hd nav a{font-size:15px;font-weight:600;text-decoration:none;padding:12px 0;text-underline-offset:8px;text-decoration-thickness:2px}
+.hd nav a[aria-current]{text-decoration-line:underline}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .3s,color .3s}
+.hd[data-tone=light] .cta{background:var(--ink);color:var(--bone)}
+@media (max-width:760px){.hd nav{display:none}.cta{margin-left:auto}}
+</style>
+<!-- Opening: three start lights, then the page launches. Once per visit; any click, key or scroll skips it -->
+<style>
+.intro{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:var(--rink);cursor:pointer}
+.intro-on .intro{display:grid}
+.intro .lights{display:flex;gap:clamp(14px,2.4vw,28px)}
+.intro .lights i{width:clamp(28px,5vw,56px);aspect-ratio:1;background:#2A2A2A;transition:background-color .08s,box-shadow .3s}
+.intro .lights i.on:nth-child(1){background:var(--yel);box-shadow:0 0 40px rgb(242 193 46 / .55)}
+.intro .lights i.on:nth-child(2){background:var(--brass);box-shadow:0 0 40px rgb(176 143 85 / .55)}
+.intro .lights i.on:nth-child(3){background:var(--indigo);box-shadow:0 0 40px rgb(46 74 114 / .7)}
+.intro.go{transform:translate3d(0,-100%,0);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.motion .hero h1>span[data-rise]{transform:translate3d(0,0,0) scale(1.22);transform-origin:left bottom;transition:opacity .35s var(--out),transform .6s var(--spring);transition-delay:calc(var(--i,0) * 90ms)}
+.motion .hero h1>span[data-rise].in{transform:none}
+</style>
+<div class="intro" id="intro" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div></div>
+<script>
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let seen=false;try{seen=sessionStorage.getItem("mir-intro")==="1";sessionStorage.setItem("mir-intro","1")}catch{}if(!seen)document.documentElement.classList.add("intro-on")})();
+</script>
+<header class="hd" data-tone="dark">
+  <a class="logo" href="#top" aria-label="Make it Real, back to top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Make it Real</a>
+  <nav aria-label="Main">
+    <a href="#automation" data-nav="automation">Automation</a>
+    <a href="#how" data-nav="how">How it works</a>
+    <a href="#websites" data-nav="websites">Websites</a>
+  </nav>
+  <a class="cta" href="#contact">Contact us</a>
+</header>
+
+<!-- The fixed background: one layer per look, slid in by scroll -->
+<style>
+.stage{position:fixed;inset:0;z-index:0;background:var(--rink);overflow:hidden;--fe:8vh}
+/* Each layer reaches a feather's height above the screen and fades in over that band, so a sliding
+   image blends into the one below instead of meeting it at a hard line. At rest the band sits off screen. */
+/* slop-ok: 19 soft mask on the sliding edge between images, not a background */
+.layer{position:absolute;top:calc(-1 * var(--fe));left:0;right:0;bottom:0;opacity:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fe));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fe))}
+.layer[data-layer=race]{opacity:1}
+.layer{will-change:transform}
+.layer>.full,.lean>.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dmr-photo{opacity:0}
+.dmr-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bt-layer{background:var(--grn)}
+/* The painting fills the screen and holds still */
+.paint{position:absolute;inset:-3%;transform:translate3d(var(--lx,0),var(--ly,0),0)}
+/* the painting is shown mirrored: the panel sits on the left, the horse and groom on the right */
+.paint img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 62%}
+.pr-layer{background:var(--paper)}
+/* Hidden layer: a blueprint of the same print shows through a circle that follows the cursor */
+/* Reveal trail: a canvas over each background draws what's underneath, masked by a trail from the cursor */
+.rv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* The race photo leans a little toward the cursor; the wrapper is oversized so no edge shows */
+/* --by/--bs: the road is shifted and scaled (set in JS) so the track sits under the car's tyres on every screen */
+.lean{position:absolute;inset:-3%;transform:translate3d(var(--lx,0),calc(var(--ly,0px) + var(--by,0px)),0) scale(var(--bs,1))}
+.launch .lean>*{animation:launch 1.5s cubic-bezier(.16,.84,.24,1) both}
+@keyframes launch{from{transform:scale(1.16) translate3d(-4%,0,0);filter:blur(6px)}to{transform:none;filter:none}}
+.print{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+@media (max-width:900px){
+}
+</style>
+<div class="stage" id="stage" aria-hidden="true">
+  <!-- slop-ok: 14 the halftone is the Dot Matrix Reveal effect from portfolio-motion-effects, requested for the opening image -->
+  <div class="layer" data-layer="race" data-group="race" data-tone="dark" id="dmr-root">
+    <div class="lean" id="lean">
+      <img class="full dmr-photo" id="dmr-photo" src="img/race-road.jpg" width="2400" height="1543" alt="">
+      <canvas class="dmr-canvas" id="dmr-canvas"></canvas>
+      <canvas class="rv" data-src="img/race-road-schematic.webp" data-pos="50 50"></canvas>
+    </div>
+  </div>
+  <div class="layer" data-layer="race-dim" data-group="race" data-tone="dark"><img class="full" src="img/race-road-dim.jpg" width="1600" height="1028" alt="" decoding="async"><canvas class="rv" data-src="img/race-road-schematic.webp" data-pos="50 50"></canvas></div>
+  <div class="layer bt-layer" data-layer="botanical" data-tone="dark">
+    <div class="paint" id="paint"><img src="img/stubbs-hunter-m.webp" width="1901" height="1531" alt="" decoding="async"><canvas class="rv" data-src="img/stubbs-anatomy-m.webp" data-pos="70 62"></canvas></div>
+  </div>
+  <div class="layer pr-layer" data-layer="print" data-tone="light">
+    <img class="print" src="img/kirifuri.webp" width="2200" height="3142" alt="" decoding="async">
+    <canvas class="rv" data-src="img/kirifuri-blueprint.webp" data-pos="50 42"></canvas>
+  </div>
+</div>
+
+<!-- The car is cut out of the photo and parked on the right, in front of the headline. It stays put with the
+     background while the page text scrolls underneath it, and fades with the photo when the next section arrives. -->
+<style>
+.car-fly{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;opacity:0;--fs:max(64px,15vw)}
+.car-fly.on{opacity:var(--car-o,1)}
+.car-lean{position:absolute;inset:0;transform:translate3d(var(--lx,0),var(--ly,0),0)}
+/* roof and roll bar overlap the lower edge of the headline */
+.car-box{position:absolute;right:-7vw;top:calc(112px + var(--fs) * .6);width:76vw;aspect-ratio:1927/657}
+.car-img{position:relative;display:block;width:100%;height:auto}
+/* slop-ok: 07 the road shadow: light from above, a long soft pool under the body and a dark contact patch under each tyre */
+.car-shadow{position:absolute;left:4%;right:1%;top:88%;height:16%;pointer-events:none;
+  background:radial-gradient(11% 40% at 26% 42%,rgb(0 0 0 / .85),transparent 100%),radial-gradient(10% 40% at 88% 40%,rgb(0 0 0 / .8),transparent 100%),radial-gradient(56% 60% at 55% 38%,rgb(0 0 0 / .55),transparent 100%)}
+.car-fly.on .car-box{animation:carIn 1.1s cubic-bezier(.16,.84,.24,1) both}
+@keyframes carIn{from{transform:translate3d(18vw,0,0);filter:blur(8px);opacity:0}to{transform:none;filter:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.car-fly.on .car-box{animation:none}}
+/* HUD callout (micro-graphics style): a node under the driver, a line down to a bracketed telemetry label on the road */
+.hud{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hud *{fill:none;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.hud .hud-dot,.hud .hud-end{fill:#fff;stroke:none}
+.hud-label{position:absolute;left:calc(1300 / 1927 * 100%);top:calc(760 / 657 * 100% + 10px);display:grid;gap:4px;color:#fff;font:500 12px/1.25 var(--mono);white-space:nowrap;text-shadow:0 1px 8px rgb(0 0 0 / .5)}
+.hud-label b{font:500 clamp(16px,1.25vw,24px)/1 var(--mono)}
+.hud-label span{opacity:.82}
+.motion .car-fly .hud-line{stroke-dasharray:1;stroke-dashoffset:1}
+.motion .car-fly .hud-ring,.motion .car-fly .hud-dot,.motion .car-fly .hud-end{opacity:0}
+.motion .car-fly .hud-label{clip-path:inset(0 100% 0 0)}
+.motion .car-fly.on .hud-ring,.motion .car-fly.on .hud-dot{opacity:1;transition:opacity .25s 1.1s}
+.motion .car-fly.on .hud-line{stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.65,0,.25,1) 1.25s}
+.motion .car-fly.on .hud-end{opacity:1;transition:opacity .2s 1.8s}
+.motion .car-fly.on .hud-label{clip-path:inset(0 0 0 0);transition:clip-path .55s steps(14) 1.85s}
+@media (max-width:900px){.hud,.hud-label{display:none}}
+.rv-car{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+@media (max-width:600px){.car-fly{--fs:17.5vw}.car-box{width:132vw;right:-30vw;top:calc(112px + var(--fs) * .55)}}
+</style>
+<div class="car-fly" id="car-fly" aria-hidden="true">
+  <div class="car-lean" id="car-lean"><div class="car-box"><div class="car-shadow"></div><svg class="hud" viewBox="0 0 1927 657" overflow="visible" aria-hidden="true"><circle class="hud-ring" cx="905" cy="548" r="11"/><circle class="hud-dot" cx="905" cy="548" r="3.5"/><polyline class="hud-line" pathLength="1" points="912,557 1070,760 1660,760"/><circle class="hud-end" cx="1660" cy="760" r="4"/></svg><div class="hud-label" aria-hidden="true"><b>[ 908/03 ]</b><span>CAR 15 &#8212; N&Uuml;RBURGRING 1970</span><span>DRIVER &#8212; IN FRONT</span></div><img class="car-img" id="car-img" src="img/race-car.webp" width="1927" height="657" alt="" decoding="async"></div></div>
+  <canvas class="rv-car" id="rv-car" data-src="img/race-car-schematic.webp"></canvas>
+</div>
+
+<main style="position:relative;z-index:1">
+<!-- The reveal trail is drawn here: above the backgrounds and the panels, below all text (text is lifted to z 3) -->
+<style>
+.rv-top{position:fixed;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:none}
+main :where(h1,h2,h3,h4,p,li,dt,dd,a,button,label,legend,figcaption,blockquote,input,textarea,select){position:relative}
+main :is(h1,h2,h3,h4,p,li,dt,dd,a,button,label,legend,figcaption,blockquote,input,textarea,select){z-index:3 !important}
+</style>
+<canvas class="rv-top" id="rv-top" aria-hidden="true"></canvas>
+
+<!-- Race: the opening screen -->
+<style>
+.s{position:relative}
+.hero{overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(40px,9vh,110px);padding:112px var(--g) 44px;font-family:var(--any)}
+.hero h1{font:700 max(64px,15vw)/.86 var(--any);letter-spacing:-.03em;text-shadow:0 2px 30px rgb(0 0 0 / .25)}
+.hero h1>span{display:block}
+.lede{font:500 clamp(19px,1.8vw,26px)/1.3 var(--any);letter-spacing:-.01em;max-width:28ch;text-shadow:0 1px 16px rgb(0 0 0 / .35)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
+.btn-r{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:var(--yel);color:var(--rink);font:800 16px/1 var(--any);font-stretch:130%;text-decoration:none;white-space:nowrap}
+.btn-r:hover{background:#FFD24A}
+.down{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:700;text-underline-offset:5px;padding:0 4px}
+/* small real details pinned to the corners, Swiss-poster style */
+.hero-meta{position:absolute;left:var(--g);right:var(--g);bottom:28px;display:flex;justify-content:space-between;gap:24px;font:500 13px/1.3 var(--frame);font-stretch:100%;color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / .5)}
+@media (max-width:600px){.hero-meta{display:none}}
+@media (min-width:601px){.hero .lede{max-width:min(30ch,calc(29vw - var(--g)));font-size:clamp(17px,1.4vw,23px)}}
+@media (max-width:600px){.hero{justify-content:space-between}.hero h1{font-size:17.5vw;white-space:nowrap}.hero h1 span span{display:block}}
+</style>
+<section class="s hero" id="top" data-layer="race">
+  <p class="hero-meta"><span>Porsche 908/03, Nürburgring, 1970</span><span>California and online</span></p>
+  <h1><span>Get Ahead.</span></h1>
+  <div>
+    <p class="lede">You don't compromise for your business. Your website shouldn't either.</p>
+    <div class="acts">
+      <a class="btn-r" href="#contact">Book a consultation</a>
+      <a class="down" href="#automation">Keep scrolling <span class="bob" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Race, continued: automation floats over the darkened photo -->
+<style>
+.auto{padding:38vh var(--g) 38vh;font-family:var(--any);text-shadow:0 1px 18px rgb(0 0 0 / .35)}
+.stripes{display:grid;gap:6px;width:min(420px,60vw)}
+.stripes i{display:block;height:14px;background:var(--yel);transform-origin:left}
+.stripes i+i{height:6px;width:72%;background:#fff}
+.auto-top{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);margin-top:56px}
+.auto h2{font:700 clamp(34px,5.2vw,88px)/.98 var(--any);letter-spacing:-.03em;max-width:17ch}
+.auto .sub{margin-top:clamp(64px,8vw,120px);font:500 clamp(20px,2vw,30px)/1.35 var(--any);font-stretch:112%;max-width:34ch}
+.rc-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px;margin-top:clamp(48px,5vw,80px);padding:0;list-style:none}
+.rc-list b{display:block;padding-top:12px;border-top:6px solid var(--yel);font:800 20px/1.1 var(--any);font-stretch:140%}
+.rc-list p{margin-top:10px;font-size:16px;line-height:1.55;color:var(--rmu);max-width:30ch}
+.rc-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(56px,6vw,96px);padding-top:clamp(32px,3vw,48px);border-top:2px solid #fff}
+.rc-cta p{font:800 clamp(22px,2.2vw,32px)/1.15 var(--any);font-stretch:130%;max-width:30ch}
+.rc-cta p span{display:block;margin-top:8px;font:400 17px/1.5 var(--any);font-stretch:100%;color:var(--rmu)}
+@media (max-width:900px){.rc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.auto-top{grid-template-columns:1fr}.rc-list{grid-template-columns:1fr}.auto h2{font-stretch:125%}}
+</style>
+<section class="s auto" id="automation" data-layer="race-dim" data-nav="automation">
+  <span class="stripes" aria-hidden="true"><i></i><i></i></span>
+  <div class="auto-top">
+    <h2>Be there first.</h2>
+  </div>
+  <p class="sub">The design gets their attention. This part answers it. Never miss a lead again with our automations.</p>
+  <ul class="rc-list">
+    <li><b>Leads</b><p>Every form, call and message lands in one list the moment it comes in.</p></li>
+    <li><b>Replies</b><p>New inquiries get a friendly first answer in seconds, not hours.</p></li>
+    <li><b>Bookings</b><p>Customers pick a time themselves, so nobody plays phone tag.</p></li>
+    <li><b>Reports</b><p>A weekly summary of what came in, what closed and what needs you.</p></li>
+  </ul>
+  <div class="rc-cta">
+    <p>Not sure what to automate?<span>We look at how your week actually runs and tell you what's worth automating, and what isn't.</span></p>
+    <a class="btn-r" href="#contact">Book a consultation</a>
+  </div>
+</section>
+
+<!-- Heritage: a green panel beside the Stubbs painting -->
+<style>
+.col{margin-left:auto;width:var(--col);margin-right:var(--g)}
+.mk{padding:38vh 0 38vh;color:var(--parch);font-family:var(--casT)}
+/* every text panel sits on the left, so the eye stays in one place down the page */
+.mk .col,.wb .col,.ct .col{margin-left:var(--g);margin-right:auto}
+.mk .col{background:var(--grn);padding:clamp(32px,4.4vw,72px)}
+.mk h2{position:relative;font-family:var(--casD);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:1;max-width:12ch}
+.mk .sub{margin-top:28px;font-size:19px;line-height:1.65;color:var(--pmu);max-width:44ch}
+.btn-b{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;margin-top:36px;background:var(--parch);color:var(--grn);font:700 17px/1 var(--casT);text-decoration:none;outline:1px solid var(--brass);outline-offset:4px}
+.btn-b:hover{background:#FFF8E8}
+.mk h3{margin-top:clamp(96px,12vh,140px);font-family:var(--casT);font-style:italic;font-weight:400;font-size:24px;color:var(--brass)}
+.mk .hint{margin-top:6px;font-size:16px;color:var(--pmu)}
+.bf-shelf{display:flex;align-items:flex-end;gap:6px;margin-top:32px;padding:0 0 0 8px;border-bottom:12px solid #8C7044;max-width:440px}
+.bf-spine{display:flex;flex-shrink:0;align-items:center;justify-content:center;padding:14px 4px;border:0;border-radius:2px 2px 0 0;cursor:pointer;color:var(--parch);font:400 16px/1.2 var(--casT);
+  box-shadow:inset -6px 0 10px rgb(0 0 0 / .22),inset 2px 0 0 rgb(255 255 255 / .12);transition:transform .25s cubic-bezier(.2,.7,.2,1);outline:none}
+.bf-spine:hover,.bf-spine:focus-visible{transform:translateY(-16px)}
+.bf-spine:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.bf-vertical{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+/* slop-ok: 07 leather and paper are materials: grain textures blended into each book's own colour, raised bands and gilt lines on the spines */
+.bf-spine,.bf-spine-face{background-image:linear-gradient(to bottom,transparent 4%,rgb(0 0 0 / .45) 4%,rgb(0 0 0 / .45) calc(4% + 1px),rgb(255 255 255 / .2) calc(4% + 1px),rgb(255 255 255 / .06) calc(4% + 4px),rgb(0 0 0 / .32) calc(4% + 6px),transparent calc(4% + 7px),transparent 8%,rgb(0 0 0 / .45) 8%,rgb(0 0 0 / .45) calc(8% + 1px),rgb(255 255 255 / .2) calc(8% + 1px),rgb(255 255 255 / .06) calc(8% + 4px),rgb(0 0 0 / .32) calc(8% + 6px),transparent calc(8% + 7px),transparent 12.5%,var(--brass) 12.5%,var(--brass) calc(12.5% + 1px),transparent calc(12.5% + 1px),transparent 87.5%,var(--brass) 87.5%,var(--brass) calc(87.5% + 1px),transparent calc(87.5% + 1px),transparent calc(92% - 7px),rgb(0 0 0 / .45) calc(92% - 7px),rgb(0 0 0 / .45) calc(calc(92% - 7px) + 1px),rgb(255 255 255 / .2) calc(calc(92% - 7px) + 1px),rgb(255 255 255 / .06) calc(calc(92% - 7px) + 4px),rgb(0 0 0 / .32) calc(calc(92% - 7px) + 6px),transparent calc(calc(92% - 7px) + 7px),transparent calc(96% - 7px),rgb(0 0 0 / .45) calc(96% - 7px),rgb(0 0 0 / .45) calc(calc(96% - 7px) + 1px),rgb(255 255 255 / .2) calc(calc(96% - 7px) + 1px),rgb(255 255 255 / .06) calc(calc(96% - 7px) + 4px),rgb(0 0 0 / .32) calc(calc(96% - 7px) + 6px),transparent calc(calc(96% - 7px) + 7px)),url(img/leather.webp);background-size:100% 100%,110px;background-blend-mode:normal,overlay}
+.bf-spine .bf-vertical{max-height:74%}
+
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:28px;padding:0;list-style:none}
+.steps em{display:block;font-family:var(--casD);font-style:normal;font-size:clamp(40px,3.6vw,52px);line-height:1;color:var(--brass)}
+.steps h4{font-family:var(--casD);font-weight:400;font-size:26px;margin:12px 0 8px}
+.steps p{font-size:16px;line-height:1.6;color:var(--pmu)}
+@media (max-width:900px){.col,.mk .col,.wb .col,.ct .col{width:auto;margin:0 var(--g)}.wb h2{margin-left:0}}
+@media (max-width:600px){.mk .col{padding:28px 20px}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.bf-spine{font-size:14px}}
+</style>
+<section class="s mk" id="how" data-layer="botanical" data-nav="how" data-fx="book-flip">
+  <div class="col">
+    <h2>Why pick just one?</h2>
+    <p class="sub">We create the show and the stage with you in control. You won't have to choose between a site that looks good and one that does the work.</p>
+    <a class="btn-b" href="#contact">Start with a call</a>
+    <h3>What we automate</h3>
+    <p class="hint">Pull one off the shelf to see what it does.</p>
+    <div class="bf-shelf" id="bf-shelf"></div>
+    <h3>How a project goes</h3>
+    <ol class="steps">
+      <li><!-- slop-ok: 12 a real four-step sequence every client goes through, in order --><em>I</em><h4>Listen</h4><p>A call about your business, where you want it to go and what's slowing you down.</p></li>
+      <li><!-- slop-ok: 12 a real four-step sequence every client goes through, in order --><em>II</em><h4>Direction</h4><p>You see the look and how it all works before we build anything.</p></li>
+      <li><!-- slop-ok: 12 a real four-step sequence every client goes through, in order --><em>III</em><h4>Launch</h4><p>We build it, test it on actual phones and put it live.</p></li>
+      <li><!-- slop-ok: 12 a real four-step sequence every client goes through, in order --><em>IV</em><h4>Stay on</h4><p>We keep it running, tuned and up to date after launch.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Print: floats on the paper beside the Hokusai print -->
+<style>
+.box{position:relative;background:var(--paper);padding:clamp(32px,4.4vw,72px);transition:background-color .45s}
+.box>.wg-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.box>*:not(canvas){position:relative}
+.wb{padding:38vh 0 38vh;color:var(--pink);font-family:var(--geist)}
+.wb h2{position:relative;font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:1;max-width:11ch}
+.wb .sub{margin-top:28px;font-size:19px;line-height:1.55;color:var(--pmut);max-width:38ch}
+.pr-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(56px,6vw,96px)}
+.pr-cols h3{font-weight:500;font-size:17px}
+.pr-cols p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--pmut)}
+.bp-hint{margin-top:18px;font-size:15px;color:var(--pmut)}
+.bp-hint .coarse{display:none}
+@media (hover:none){.bp-hint .fine{display:none}.bp-hint .coarse{display:inline}}
+.pr-who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 40px;margin-top:clamp(56px,6vw,96px)}
+.pr-who p{font-size:17px;max-width:44ch}
+.pr-who p span{color:var(--pmut)}
+.pr-link{font-weight:500;text-decoration:none;color:var(--indigo);border-bottom:1px solid var(--indigo);padding:10px 0 4px;white-space:nowrap}
+@media (max-width:1100px){.pr-cols{grid-template-columns:1fr;gap:24px}}
+@media (max-width:600px){.box{padding:28px 20px}}
+</style>
+<section class="s wb" id="websites" data-layer="print" data-nav="websites">
+  <div class="col box">
+    <canvas class="wg-canvas" aria-hidden="true"></canvas>
+    <h2>Stand out</h2>
+    <p class="sub">You get a few seconds on someone's phone. We make them count, and make sure the site keeps working long after they stop scrolling.</p>
+    <p class="bp-hint">The print is the look. <span class="fine">Move across it to see the build underneath.</span><span class="coarse">Tap it to see the build underneath.</span></p>
+    <div class="pr-cols">
+      <div><h3>Designed from scratch</h3><p>No templates, ever. Every layout is drawn for your business.</p></div>
+      <div><h3>Fast on every phone</h3><p>Quick on any phone and any signal, so nobody leaves waiting.</p></div>
+      <div><h3>Built to be found</h3><p>Ready for Google and AI search from day one, so the right people find you.</p></div>
+    </div>
+    <div class="pr-who">
+      <a class="pr-link" href="#contact">Start a website</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact: the background and the form take the look the visitor picks -->
+<style>
+.ct{padding:38vh 0 18vh;transition:color .45s;
+  --font:var(--geist);--mu:var(--pmut);--ib:#fff;--ibd:var(--hair);--ir:2px;--bb:var(--pink);--bf:var(--paper);--br:2px;color:var(--pink);font-family:var(--font)}
+.ct[data-pick=race]{color:#fff;--font:var(--any);--mu:var(--rmu);--ib:#171717;--ibd:#6B6964;--ir:0px;--bb:var(--yel);--bf:var(--rink);--br:0px;color-scheme:dark}
+.ct[data-pick=botanical]{color:var(--parch);--font:var(--casT);--mu:var(--pmu);--ib:#26453A;--ibd:var(--brass);--ir:0px;--bb:var(--parch);--bf:var(--grn);--br:0px;color-scheme:dark}
+.ct h2{font:400 clamp(44px,5.6vw,96px)/1 var(--geist);max-width:12ch}
+.ct[data-pick=race] .box{background:transparent}
+.ct[data-pick=botanical] .box{background:var(--grn)}
+.ct:not([data-pick=print]) .box>.wg-canvas{visibility:hidden}
+.ct[data-pick=race] h2{font:700 clamp(38px,5.4vw,88px)/.98 var(--any);letter-spacing:-.03em;margin-left:0;text-shadow:0 2px 24px rgb(0 0 0 / .35)}
+.ct[data-pick=botanical] h2{font:400 clamp(44px,6.4vw,108px)/1 var(--casD);text-shadow:0 2px 28px rgb(15 30 24 / .5)}
+
+.ct .sub{margin-top:22px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:40ch;color:var(--mu)}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px 0 0;padding:0;border:0}
+.pick legend{font-weight:600;font-size:16px;margin-bottom:14px;padding:0}
+.opt{position:relative;display:flex;align-items:flex-end;min-height:150px;padding:14px;overflow:hidden;cursor:pointer;background-size:cover;background-repeat:no-repeat;transition:transform .2s}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.opt b{position:relative;z-index:1;font-weight:400;font-size:clamp(17px,1.5vw,24px);line-height:1.05;pointer-events:none}
+.opt[data-v=race]{background-color:var(--rink);background-image:url(img/race-hero.jpg);background-position:50% 62%}
+.opt[data-v=race] b{font-family:var(--any);font-weight:800;font-stretch:140%;font-size:clamp(14px,1.2vw,18px);padding:7px 10px;background:#fff;color:var(--rink)}
+.opt[data-v=botanical]{background-color:var(--grn);background-image:url(img/stubbs-sm.webp);background-size:cover;background-position:40% 60%;color:var(--parch);text-shadow:0 1px 8px rgb(15 30 24 / .8)}
+.opt[data-v=botanical] b{font-family:var(--casD);max-width:8ch}
+.opt[data-v=print]{background-color:var(--paper);background-image:url(img/kirifuri-sm.webp);background-size:38% auto;background-position:100% 50%;color:var(--pink);box-shadow:inset 0 0 0 1px var(--hair)}
+.opt[data-v=print] b{font-family:var(--geist);font-weight:300;max-width:6ch}
+.opt:hover{transform:translateY(-3px)}
+.opt:has(input:checked),.opt:has(input:focus-visible){outline:3px solid currentColor;outline-offset:4px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px;margin-top:36px}
+.fl{display:grid;gap:8px;font-size:16px;font-weight:600}
+.f input[type=text],.f textarea{width:100%;font:16px/1.4 var(--font);padding:14px 16px;border:1.5px solid var(--ibd);border-radius:var(--ir);background:var(--ib);color:inherit}
+.f textarea{min-height:110px;resize:vertical}
+.needs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:0;border:0}
+.needs legend{width:100%;font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+.needs label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px;cursor:pointer}
+.needs input{width:20px;height:20px;margin:0;accent-color:var(--bb)}
+.full{grid-column:1/-1}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.send button{min-height:54px;padding:0 32px;border:0;border-radius:var(--br);background:var(--bb);color:var(--bf);font:700 17px/1 var(--font);cursor:pointer}
+#ct-status{font-size:17px;font-weight:600}
+@media (max-width:900px){.ct[data-pick] h2{margin-left:0}}
+.wz{margin-top:40px}
+.wz-top{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--mu)}
+.wz-bar{flex:1;height:4px;background:var(--ibd)}
+.wz-bar i{display:block;width:20%;height:100%;background:var(--bb);transition:width .35s var(--out)}
+.wz-step{margin:28px 0 0;padding:0;border:0}
+.wz-step legend{display:flex;align-items:center;gap:12px;padding:0;margin-bottom:20px;font-size:clamp(21px,1.8vw,26px);font-weight:600;line-height:1.2}
+.wz-n{display:grid;flex:none;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bb);color:var(--bf);font-size:14px;font-weight:700}
+.wz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wz-opt{position:relative;display:flex;align-items:center;min-height:58px;padding:0 18px;border:1.5px solid var(--ibd);border-radius:var(--ir);background:var(--ib);font-size:17px;cursor:pointer;transition:border-color .12s var(--out)}
+.wz-opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.wz-opt:hover{border-color:var(--bb)}
+.wz-opt:has(input:checked){border-color:var(--bb);box-shadow:inset 0 0 0 1.5px var(--bb)}
+.wz-opt:has(input:focus-visible){outline:2px solid var(--bb);outline-offset:2px}
+.wz-step .f{margin-top:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wz-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px}
+.wz-nav .send{margin-left:auto}
+.wz-back{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 16px/1 var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.send #wz-next{min-height:54px;padding:0 32px;border:0;border-radius:var(--br);background:var(--bb);color:var(--bf);font:700 17px/1 var(--font);cursor:pointer}
+.send #wz-next:disabled{opacity:.45;cursor:default}
+.wz-done{margin-top:40px}
+.wz-thanks{font-size:clamp(28px,2.6vw,40px);font-weight:600;line-height:1.1}
+.wz-done p+p{margin-top:8px;color:var(--mu)}
+.wz-done .wz-back{margin-top:20px}
+@media (max-width:700px){.f{grid-template-columns:1fr}.pick{grid-template-columns:1fr}.opt{min-height:110px}.wz-opts{grid-template-columns:1fr}}
+</style>
+<section class="s ct" id="contact" data-layer="print" data-nav="contact" data-pick="print">
+  <div class="col box">
+    <canvas class="wg-canvas" aria-hidden="true"></canvas>
+    <h2>Which one felt like you?</h2>
+    <p class="sub">Pick a look and the page changes to match. Then tell us a little about your business and what you have in mind, and we'll take it from there.</p>
+    <form id="ct-form" novalidate>
+      <fieldset class="pick">
+        <legend>Pick one</legend>
+        <label class="opt" data-v="race"><input type="radio" name="style" value="race" id="st-race"><b>Be there first.</b></label>
+        <label class="opt" data-v="botanical"><input type="radio" name="style" value="botanical" id="st-botanical"><b>Why pick just one?</b></label>
+        <label class="opt" data-v="print"><input type="radio" name="style" value="print" id="st-print"><b>Stand out</b></label>
+      </fieldset>
+      <!-- Multi-step: one question per screen, tap to answer, typing only at the end. Spam trap borrowed from the Golden Hands forms -->
+      <div class="wz" id="wz">
+        <div class="wz-top"><span id="wz-count">Step 1 of 5</span><span class="wz-bar" aria-hidden="true"><i id="wz-fill"></i></span></div>
+        <fieldset class="wz-step" data-step="1">
+          <legend><span class="wz-n" aria-hidden="true">1</span>What do you need?</legend>
+          <div class="wz-opts"><label class="wz-opt"><input type="radio" name="needs" value="Website">Website</label><label class="wz-opt"><input type="radio" name="needs" value="Automation">Automation</label><label class="wz-opt"><input type="radio" name="needs" value="Both">Both</label><label class="wz-opt"><input type="radio" name="needs" value="Not sure yet">Not sure yet</label></div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="2" hidden>
+          <legend><span class="wz-n" aria-hidden="true">2</span>Do you have a website now?</legend>
+          <div class="wz-opts"><label class="wz-opt"><input type="radio" name="site" value="Yes, it needs work">Yes, it needs work</label><label class="wz-opt"><input type="radio" name="site" value="Yes, it's fine">Yes, it's fine</label><label class="wz-opt"><input type="radio" name="site" value="Not yet">Not yet</label></div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="3" hidden>
+          <legend><span class="wz-n" aria-hidden="true">3</span>What matters most?</legend>
+          <div class="wz-opts"><label class="wz-opt"><input type="radio" name="goal" value="More calls and bookings">More calls and bookings</label><label class="wz-opt"><input type="radio" name="goal" value="Looking more professional">Looking more professional</label><label class="wz-opt"><input type="radio" name="goal" value="Less busywork">Less busywork</label><label class="wz-opt"><input type="radio" name="goal" value="Something else">Something else</label></div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="4" hidden>
+          <legend><span class="wz-n" aria-hidden="true">4</span>When do you want to start?</legend>
+          <div class="wz-opts"><label class="wz-opt"><input type="radio" name="when" value="As soon as possible">As soon as possible</label><label class="wz-opt"><input type="radio" name="when" value="In the next month or two">In the next month or two</label><label class="wz-opt"><input type="radio" name="when" value="Just exploring">Just exploring</label></div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="5" hidden>
+          <legend><span class="wz-n" aria-hidden="true">5</span>Where can we reach you?</legend>
+          <div class="f">
+            <label class="fl" for="f-name">Your name<input type="text" id="f-name" name="name" autocomplete="name" required></label>
+            <label class="fl" for="f-biz">Business name<input type="text" id="f-biz" name="business" autocomplete="organization"></label>
+            <label class="fl full" for="f-reach">Email or phone<input type="text" id="f-reach" name="contact" autocomplete="email" required></label>
+            <label class="fl full" for="f-msg">Anything else? (optional)<textarea id="f-msg" name="message"></textarea></label>
+            <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <div class="wz-nav">
+          <button type="button" class="wz-back" id="wz-back" hidden>Back</button>
+          <div class="send">
+            <p id="ct-status" aria-live="polite"></p>
+            <button type="button" id="wz-next">Continue</button>
+            <button type="submit" id="wz-send" hidden>Send it</button>
+          </div>
+        </div>
+      </div>
+      <div class="wz-done" id="wz-done" hidden>
+        <p class="wz-thanks">Thanks, <span id="wz-who"></span>.</p>
+        <p>We'll be in touch soon.</p>
+        <button type="button" class="wz-back" id="wz-again">Send another</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<style>
+.ft{position:relative;z-index:1;background:var(--ink);color:var(--bone);padding:clamp(72px,8vw,120px) var(--g) 32px;overflow:hidden}
+.ft-word{font-weight:900;font-stretch:62%;font-size:18.6vw;line-height:.8;white-space:nowrap}
+.ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px;margin-top:40px;font-size:16px}
+.ft-row nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.ft-row a{text-underline-offset:4px;padding:10px 0}
+.ft-row p{padding:10px 0}
+.ft .mark i{width:12px;height:12px}
+.credits{margin-top:20px;font-size:14px;line-height:1.5;color:#A8A39A;max-width:90ch}
+</style>
+<footer class="ft">
+  <p class="ft-word" aria-hidden="true">Make it Real</p>
+  <div class="ft-row">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p>Websites and automation. California and online.</p>
+    <nav aria-label="Footer"><a href="#websites">Websites</a><a href="#automation">Automation</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+    <p>© 2026 Make it Real</p>
+  </div>
+  <!-- slop-ok: 10 image credits the licences require -->
+  <p class="credits">Images: Porsche 908/03 at the Nürburgring, 1970, photo by Lothar Spurzem, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 DE</a>, cropped, toned and traced as a schematic. The Third Duke of Dorset's Hunter with a Groom and a Dog, George Stubbs (1768), mirrored, and the skeleton plate from his The Anatomy of the Horse (1766), both The Metropolitan Museum of Art, public domain. Kirifuri Waterfall at Kurokami Mountain, Katsushika Hokusai (c. 1832), The Metropolitan Museum of Art, public domain.</p>
+</footer>
+
+<!-- Book dialog (Botanical) -->
+<style>
+.bf-dialog{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;opacity:0;background:rgb(17 28 24 / .8);color:var(--parch);font-family:var(--casT)}
+.bf-dialog::backdrop{background:transparent}
+.bf-stage{display:flex;width:100%;height:100%;align-items:center;justify-content:center;perspective:1800px}
+.bf-book{position:relative;width:min(300px,42vw);aspect-ratio:5/7;transform-style:preserve-3d}
+.bf-spine-face{position:absolute;top:0;left:0;display:flex;width:var(--bf-depth);height:100%;align-items:center;justify-content:center;background-color:var(--bf-color);color:var(--parch);transform-origin:left center;transform:translateZ(calc(var(--bf-depth) * -1)) rotateY(-90deg);box-shadow:inset 0 0 12px rgb(0 0 0 / .3)}
+/* slop-ok: 19 paper shading on the open page: a material, not a background */
+.bf-page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;border-radius:2px 6px 6px 2px;color:#2A2620;background:url(img/paper.webp) 0 0/256px,linear-gradient(to right,#E4DBC6,#FBF7EE 8%);background-blend-mode:multiply,normal;box-shadow:0 20px 40px rgb(0 0 0 / .35);transform:translateZ(-1px)}
+.bf-page-title{font-family:var(--casD);font-size:clamp(22px,2.4vw,28px);line-height:1.15}
+.bf-page-desc{font-size:clamp(14px,1.4vw,16px);line-height:1.6}
+.bf-cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
+.bf-cover-front,.bf-cover-inside{position:absolute;inset:0;backface-visibility:hidden}
+/* slop-ok: 19 spine crease shading on the book cover: a material, not a background */
+.bf-cover-front{display:flex;flex-direction:column;justify-content:space-between;padding:26px 22px;border-radius:2px 6px 6px 2px;color:var(--parch);font:400 clamp(20px,2.4vw,26px)/1.2 var(--casD);background:linear-gradient(to right,rgb(0 0 0 / .28),rgb(255 255 255 / .08) 6%,transparent 12%),url(img/leather.webp) 0 0/130px,var(--bf-color);background-blend-mode:normal,overlay;box-shadow:0 20px 40px rgb(0 0 0 / .35)}
+.bf-cover-front small{font:italic 14px var(--casT);color:var(--brass)}
+/* slop-ok: 19 paper shading on the inside cover */
+.bf-cover-inside{border-radius:6px 2px 2px 6px;background:url(img/paper.webp) 0 0/256px,linear-gradient(to left,#D9D0BB,#F1EBDD 10%);background-blend-mode:multiply,normal;transform:rotateY(180deg)}
+.bf-close{position:absolute;top:20px;right:20px;min-height:44px;padding:0 18px;border:1px solid var(--brass);background:var(--grn);color:var(--parch);font:400 16px var(--casT);cursor:pointer}
+@media (max-width:520px){.bf-book{width:45vw}.bf-page{padding:16px 14px;gap:10px}.bf-page-title{font-size:19px}.bf-page-desc{font-size:13.5px;line-height:1.5}.bf-cover-front{padding:18px 16px}}
+</style>
+<!-- Motion layer: the 19 UX and animation principles applied (see the ux-motion-principles skill) -->
+<style>
+/* Staggering + slow in/slow out: content rises in one after another as it reaches the screen */
+.motion [data-rise]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .6s var(--out),transform .75s var(--out);transition-delay:calc(var(--i,0) * 70ms)}
+.motion [data-rise][data-from=above]{transform:translate3d(0,-28px,0)}
+.motion [data-rise].in{opacity:1;transform:none}
+/* Follow-through: the second racing stripe lands a beat after the first */
+.motion .stripes i{transform:scaleX(0);transition:transform .6s var(--out) .1s}
+.motion .stripes i+i{transition-delay:.24s}
+.motion .stripes.in i{transform:none}
+/* Peak-end: the closing wordmark rises letter by letter, overshooting a touch */
+/* Frequency of use + Doherty: buttons answer instantly with a short press; nothing slow on things clicked often */
+.btn-r,.btn-b,.send button{transition:background-color .15s var(--out),transform .12s var(--out)}
+.cta{transition:background-color .3s,color .3s,transform .12s var(--out)}
+.btn-r:active,.btn-b:active,.cta:active,.send button:active,.down:active{transform:scale(.97)}
+.bob{display:inline-block}
+/* Frequency of use: the nav underline sweeps in fast and quietly */
+.hd nav a{position:relative}
+.hd nav a[aria-current]{text-decoration-line:none}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .15s var(--out)}
+.hd nav a[aria-current]::after,.hd nav a:hover::after{transform:scaleX(1)}
+/* Solid drawing: tiles lift with a shadow; Exaggeration + secondary action: the pick pops and a check badge springs in */
+.opt{transition:transform .2s var(--out),box-shadow .2s var(--out)}
+.opt:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgb(0 0 0 / .22)}
+.opt::after{content:"";position:absolute;top:10px;right:10px;z-index:1;width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23121212' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;transform:scale(0);transition:transform .3s var(--spring)}
+.opt:has(input:checked)::after{transform:scale(1)}
+.f input[type=text],.f textarea{transition:border-color .12s var(--out)}
+</style>
+
+<dialog id="bf-dialog" class="bf-dialog" aria-modal="true" aria-labelledby="bf-title">
+  <div class="bf-stage">
+    <div id="bf-book" class="bf-book">
+      <div class="bf-spine-face" aria-hidden="true"><span id="bf-spine-title" class="bf-vertical"></span></div>
+      <div class="bf-page">
+        <p class="bf-page-title" id="bf-title"></p>
+        <p class="bf-page-desc" id="bf-desc"></p>
+      </div>
+      <div id="bf-cover" class="bf-cover">
+        <div id="bf-cover-front" class="bf-cover-front"></div>
+        <div class="bf-cover-inside"></div>
+      </div>
+    </div>
+  </div>
+  <button id="bf-close" class="bf-close" type="button">Close</button>
+</dialog>
+
+<script type="module">
+{
+// ---------- Settings you may want to change ----------
+// Paste your n8n webhook URL here to make the contact form send. Leave it empty and the form says it isn't connected yet.
+const FORM_ENDPOINT = "";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const hd = document.querySelector(".hd");
+const stage = document.getElementById("stage");
+const layers = Object.fromEntries([...stage.querySelectorAll(".layer")].map((l) => [l.dataset.layer, l]));
+const sections = [...document.querySelectorAll("main .s")];
+const navLinks = [...hd.querySelectorAll("nav a")];
+const boxes = [...document.querySelectorAll(".box")];
+const carFly = document.getElementById("car-fly");
+const sameShotCar = (inc) => !!(layers[inc] && layers[inc].dataset.group && layers[inc].dataset.group === "race");
+
+// ---------- Background: hold still, then slide the next image up with the page ----------
+// The next image's solid edge rides 25% of a screen above that section's first line, at scroll speed,
+// so it slides in with the text and then holds still. The old image drifts up a little slower (depth).
+// Scrolling back up slides it down again.
+let lastKey = "", navNow = "", featherPx = 0;
+const GAP = 0.25, DRIFT = 12; // screens between image edge and first line; % the old image drifts
+const update = () => {
+  const vh = innerHeight;
+  const F = Math.round(0.08 * vh); // feather height, kept in step with --fe
+  if (F !== featherPx) { featherPx = F; stage.style.setProperty("--fe", `${F}px`); }
+  let base = sections[0].dataset.layer, inc = null, p = 0;
+  for (let k = 1; k < sections.length; k++) {
+    const top = sections[k].firstElementChild.getBoundingClientRect().top;
+    const t = clamp(1 - (top - GAP * vh) / (vh + F), 0, 1);
+    if (t >= 1) base = sections[k].dataset.layer;
+    else { if (t > 0) { inc = sections[k].dataset.layer; p = t; } break; }
+  }
+  if (inc === base) inc = null;
+  if (reduce && inc) { if (p >= 0.5) base = inc; inc = null; } // reduced motion: a plain cut halfway
+  const key = `${base}|${inc}|${p.toFixed(4)}`;
+  if (key !== lastKey) {
+    lastKey = key;
+    // Two versions of the same photo (sharp and blurred) don't slide: the blur dissolves in place, like a focus pull
+    const sameShot = inc && layers[inc].dataset.group && layers[inc].dataset.group === layers[base].dataset.group;
+    const fade = p * p * (3 - 2 * p);
+    for (const [name, el] of Object.entries(layers)) {
+      if (name === inc && sameShot) { el.style.opacity = fade.toFixed(4); el.style.zIndex = "2"; el.style.transform = ""; }
+      else if (name === inc) { el.style.opacity = "1"; el.style.zIndex = "2"; el.style.transform = `translate3d(0,${((1 - p) * 100).toFixed(3)}%,0)`; }
+      else if (name === base) { el.style.opacity = "1"; el.style.zIndex = "1"; el.style.transform = inc && !sameShot ? `translate3d(0,${(-p * DRIFT).toFixed(3)}%,0)` : ""; }
+      else { el.style.opacity = "0"; el.style.zIndex = "0"; el.style.transform = ""; }
+    }
+  }
+  // the car belongs to the sharp race photo: full while it shows, fading out as the next image comes in
+  {
+    let o = base === "race" ? 1 : 0;
+    if (base === "race" && inc) o = 1 - (sameShotCar(inc) ? p * p * (3 - 2 * p) : p);
+    carFly.style.setProperty("--car-o", o.toFixed(3));
+    carFly.style.visibility = o < 0.01 ? "hidden" : "";
+  }
+  // the header takes the tone of whatever is under it: a paper box, or the image
+  const onPaper = boxes.some((bx) => { const c = bx.closest(".ct"); if (c && c.dataset.pick !== "print") return false; const r = bx.getBoundingClientRect(); return r.top < 68 && r.bottom > 0; });
+  const tone = onPaper ? "light" : layers[inc && (1 - p) * (vh + F) < 68 ? inc : base].dataset.tone;
+  if (hd.dataset.tone !== tone) hd.dataset.tone = tone;
+  const mid = vh / 2;
+  const cur = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+  const n = (cur && cur.dataset.nav) || "";
+  if (n !== navNow) { navNow = n; navLinks.forEach((a) => a.dataset.nav === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
+};
+let ticking = false;
+const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); };
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+
+// ---------- Race: ground the car on the road ----------
+// The road photo is cover-fitted to the screen and the car is sized to the screen width, so on wide screens the car
+// floated over open road. Shift (and if needed scale) the road so the row the tyres sat on in the original photo
+// (row 1251 of 1543) lands under the cut-out car's tyres, while the photo still covers the whole screen.
+{
+  const lean = document.getElementById("lean");
+  const layer = lean.closest(".layer");
+  const box = document.querySelector(".car-box");
+  const IMG_W = 2400, IMG_H = 1543, ROW = 1251, TYRE = 0.976; // tyre bottom as a share of the car image height
+  const ground = () => {
+    const vh = innerHeight;
+    const lt = layer.offsetTop + lean.offsetTop, lh = lean.offsetHeight, lw = lean.offsetWidth;
+    const c = Math.max(lw / IMG_W, lh / IMG_H);
+    const rowY = lt + (lh - IMG_H * c) / 2 + ROW * c;       // where the tyre row sits now
+    const target = box.offsetTop + box.offsetHeight * TYRE;  // where the tyres are
+    const cy = lt + lh / 2;
+    // grow the photo only as much as needed (at most 1.6x); if the tyres still can't be reached, get as close as
+    // possible while the photo keeps covering the whole screen (tall phone screens)
+    let k = 1, ty = 0;
+    for (; k <= 1.6; k += 0.01) {
+      const want = target - (cy + (rowY - cy) * k);
+      const lo = vh - (cy + (lt + lh - cy) * k), hi = -(cy + (lt - cy) * k); // allowed shift keeps edges off screen
+      ty = Math.min(hi, Math.max(lo, want));
+      if (Math.abs(ty - want) < 0.5) break;
+    }
+    k = Math.min(k, 1.6);
+    lean.style.setProperty("--bs", k.toFixed(3));
+    lean.style.setProperty("--by", `${ty.toFixed(1)}px`);
+  };
+  ground();
+  addEventListener("resize", ground);
+}
+
+// ---------- Opening: start lights, then the hero launches in ----------
+const root = document.documentElement;
+let introDone = !root.classList.contains("intro-on");
+const heroRise = () => document.querySelectorAll(".hero [data-rise]").forEach((el, i) => { el.style.setProperty("--i", String(i)); el.classList.add("in"); });
+if (!introDone) {
+  const intro = document.getElementById("intro");
+  const lights = intro.querySelectorAll(".lights i");
+  const timers = [];
+  let ended = false;
+  const end = () => {
+    if (ended) return; ended = true;
+    timers.forEach(clearTimeout);
+    lights.forEach((l) => l.classList.add("on"));
+    intro.classList.add("go");
+    document.getElementById("dmr-root").classList.add("launch");
+    setTimeout(() => { introDone = true; heroRise(); }, 260);
+    setTimeout(() => root.classList.remove("intro-on"), 720);
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach((t) => removeEventListener(t, end));
+  };
+  lights.forEach((l, i) => timers.push(setTimeout(() => l.classList.add("on"), 250 + i * 260)));
+  timers.push(setTimeout(end, 1300));
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach((t) => addEventListener(t, end, { passive: true }));
+}
+
+// ---------- Race: the photo and the car lean toward the cursor ----------
+if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  const leans = [document.getElementById("lean"), document.getElementById("car-lean")];
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const tick = () => {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    for (const el of leans) {
+      el.style.setProperty("--lx", `${(cx * -1.6).toFixed(3)}%`);
+      el.style.setProperty("--ly", `${(cy * -1.6).toFixed(3)}%`);
+    }
+    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener("pointermove", (e) => {
+    tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+}
+
+// ---------- Every section: a reveal trail follows the cursor ----------
+// The cursor draws a solid circle with a tapering tail into one mask the size of the screen. Each background's
+// canvas draws its hidden image (schematic, anatomy, blueprint) and keeps only what the mask covers, in screen
+// space, so the trail runs straight across the slide and the feathered edge between sections.
+{
+  // each background's <canvas class="rv"> only names its hidden image and marks where it sits; the pixels are drawn
+  // into one screen canvas (#rv-top) that lies above the panels and below the text, so the trail runs everywhere
+  const top = document.getElementById("rv-top"), tctx = top.getContext("2d");
+  const lay = document.createElement("canvas"), lctx = lay.getContext("2d"); // scratch: one background at a time
+  const items = [...document.querySelectorAll(".stage canvas.rv")].map((c) => {
+    const img = new Image(); img.decoding = "async"; img.src = c.dataset.src;
+    const [px, py] = c.dataset.pos.split(" ").map((v) => +v / 100);
+    return { c, img, px, py, layer: c.closest(".layer") };
+  });
+  // the parked car has its own drawing, laid exactly over it, in a canvas above the car
+  const carC = document.getElementById("rv-car"), cctx = carC.getContext("2d"), carEl = document.getElementById("car-img");
+  const carImg = new Image(); carImg.decoding = "async"; carImg.src = carC.dataset.src;
+  const panels = [...document.querySelectorAll(".mk .col, .box")];
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const mask = document.createElement("canvas"), mctx = mask.getContext("2d");
+  const LIFE = reduce ? 0 : 0.45; // seconds a point of the tail lasts
+  const R0 = () => Math.min(innerWidth, innerHeight) * (fine ? 0.12 : 0.17);
+  let x = -999, y = -999, on = false, cur = 0, raf = 0, last = 0, now = 0, drawn = true;
+  const pts = [];
+  const size = () => { for (const c of [mask, top, carC, lay]) { c.width = innerWidth; c.height = innerHeight; } drawn = true; };
+  size();
+
+  const draw = () => {
+    const R = cur, W = innerWidth, H = innerHeight;
+    while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    const active = R > 0.5 || pts.length > 1;
+    if (!active) { if (drawn) { tctx.clearRect(0, 0, W, H); cctx.clearRect(0, 0, W, H); drawn = false; } return false; }
+    drawn = true;
+    mctx.clearRect(0, 0, W, H);
+    mctx.fillStyle = mctx.strokeStyle = "#000";
+    mctx.lineCap = "round";
+    // tail: segments get thinner the older they are
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], k = 1 - (now - a.t) / LIFE;
+      if (k <= 0) continue;
+      mctx.lineWidth = 2 * R * k;
+      mctx.beginPath(); mctx.moveTo(a.x, a.y); mctx.lineTo(b.x, b.y); mctx.stroke();
+    }
+    if (pts.length) { const a = pts[pts.length - 1]; mctx.lineWidth = 2 * R; mctx.beginPath(); mctx.moveTo(a.x, a.y); mctx.lineTo(x, y); mctx.stroke(); }
+    if (R > 0.5) { mctx.beginPath(); mctx.arc(x, y, R, 0, Math.PI * 2); mctx.fill(); }
+
+    // backgrounds, lowest first, each clipped to its layer and at the layer's opacity
+    tctx.globalCompositeOperation = "source-over";
+    tctx.globalAlpha = 1;
+    tctx.clearRect(0, 0, W, H);
+    const shown = items.filter((it) => it.img.complete && it.img.naturalWidth && +(it.layer.style.opacity || getComputedStyle(it.layer).opacity) > 0.01)
+      .sort((p, q) => (+p.layer.style.zIndex || 0) - (+q.layer.style.zIndex || 0));
+    for (const it of shown) {
+      const L = it.layer.getBoundingClientRect();
+      if (L.bottom < 0 || L.top > H) continue;
+      const b = it.c.getBoundingClientRect(), img = it.img;
+      const sc = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight);
+      const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+      // each layer is drawn on its own, then given the same feathered top edge as the background it belongs to,
+      // so the trail blends across the soft seam between sections instead of cutting off on a hard line
+      lctx.globalCompositeOperation = "source-over";
+      lctx.clearRect(0, 0, W, H);
+      lctx.save();
+      lctx.beginPath(); lctx.rect(L.left, L.top, L.width, L.height); lctx.clip();
+      lctx.drawImage(img, b.left + (b.width - dw) * it.px, b.top + (b.height - dh) * it.py, dw, dh);
+      lctx.restore();
+      const fe = featherPx || 0;
+      if (fe > 0 && L.top + fe > 0) {
+        // one fill over the whole screen: destination-in clears whatever the fill doesn't cover
+        const g = lctx.createLinearGradient(0, L.top, 0, L.top + fe);
+        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000");
+        lctx.globalCompositeOperation = "destination-in";
+        lctx.fillStyle = g; lctx.fillRect(0, 0, W, H);
+      }
+      tctx.globalAlpha = +(it.layer.style.opacity || 1);
+      tctx.drawImage(lay, 0, 0);
+      tctx.globalAlpha = 1;
+    }
+    // the info cards stay clean: the trail never draws over them
+    tctx.globalCompositeOperation = "destination-out";
+    for (const el of panels) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+      const bg = getComputedStyle(el).backgroundColor;
+      if (!bg || bg === "transparent" || /rgba\([^)]*,\s*0\)$/.test(bg)) continue;
+      tctx.fillStyle = "#000"; tctx.fillRect(r.left, r.top, r.width, r.height);
+    }
+    tctx.globalAlpha = 1;
+    tctx.globalCompositeOperation = "destination-in";
+    tctx.drawImage(mask, 0, 0);
+
+    // the car's drawing, on top of the car
+    cctx.globalCompositeOperation = "source-over";
+    cctx.clearRect(0, 0, W, H);
+    if (carImg.complete && carImg.naturalWidth && carEl.offsetWidth) {
+      const r = carEl.getBoundingClientRect();
+      cctx.drawImage(carImg, r.left, r.top, r.width, r.height);
+      cctx.globalCompositeOperation = "destination-in";
+      cctx.drawImage(mask, 0, 0);
+    }
+    return true;
+  };
+  const frame = (t) => {
+    raf = 0;
+    const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t; now = t / 1000;
+    cur += ((on ? R0() : 0) - cur) * (reduce ? 1 : Math.min(1, dt * 12));
+    let active = false;
+    try { active = draw(); } catch (err) { console.warn("Reveal trail: skipped a frame", err); pts.length = 0; }
+    if (active || (on && Math.abs(R0() - cur) > 0.5)) raf = requestAnimationFrame(frame); else last = 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener("resize", () => { size(); kick(); });
+  addEventListener("scroll", () => { if (on || pts.length) kick(); }, { passive: true });
+  const overArt = (e) => { const tg = e.target; return !(tg.closest && tg.closest(".box, .mk .col, .hd, a, button, input, textarea, label, dialog, .intro")); };
+  if (fine) {
+    addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY; on = !(e.target.closest && e.target.closest("dialog, .intro, .box, .mk .col"));
+      if (on && LIFE) { pts.push({ x, y, t: performance.now() / 1000 }); if (pts.length > 120) pts.shift(); } else pts.length = 0;
+      kick();
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { on = false; pts.length = 0; kick(); });
+  } else {
+    addEventListener("pointerdown", (e) => {
+      if (!overArt(e)) { on = false; kick(); return; }
+      const near = on && Math.hypot(e.clientX - x, e.clientY - y) < cur;
+      x = e.clientX; y = e.clientY; on = !near; pts.length = 0;
+      kick();
+    }, { passive: true });
+  }
+}
+
+// ---------- Race: dot matrix reveal on the opening image (portfolio-motion-effects 01, plain-HTML version) ----------
+{
+  const D = { duration: 2300, startCell: 28, endCell: 3, startBlur: 8, minDot: 0.12, fadeMs: 700 };
+  const TAU = Math.PI * 2;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const canvas = document.getElementById("dmr-canvas");
+  const photo = document.getElementById("dmr-photo");
+  const showPhoto = (ms) => {
+    canvas.style.transition = photo.style.transition = ms ? `opacity ${ms}ms ease` : "";
+    canvas.style.opacity = "0";
+    photo.style.opacity = "1";
+    document.getElementById("car-fly").classList.add("on");
+  };
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const sample = document.createElement("canvas");
+  const sctx = sample.getContext("2d", { willReadFrequently: true });
+  if (reduce || !ctx || !sctx) {
+    showPhoto(0);
+  } else {
+    canvas.style.filter = `blur(${D.startBlur}px)`;
+    let raf = 0, last = 0, elapsed = 0, progress = 0, dpr = 1, ready = false, minCell = 0;
+    // big screens get bigger final dots, so a frame never draws more than about 60,000 of them
+    const MAX_DOTS = 60000;
+    const img = new Image();
+    img.src = photo.dataset.dots || photo.currentSrc || photo.src;
+    const draw = (e) => {
+      const W = canvas.width, H = canvas.height;
+      if (!W || !H) return;
+      const cell = Math.max(D.startCell * Math.pow(D.endCell / D.startCell, e) * dpr, minCell);
+      const cx = Math.floor(W / 2) + 0.5, cy = Math.floor(H / 2) + 0.5;
+      const nx = Math.ceil(cx / cell - 0.5), ny = Math.ceil(cy / cell - 0.5);
+      const cols = 2 * nx + 1, rows = 2 * ny + 1;
+      const x0 = cx - (nx + 0.5) * cell, y0 = cy - (ny + 0.5) * cell;
+      const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+      const ox = (W - img.naturalWidth * scale) / 2, oy = (H - img.naturalHeight * scale) / 2;
+      if (sample.width !== cols || sample.height !== rows) { sample.width = cols; sample.height = rows; } else sctx.clearRect(0, 0, cols, rows);
+      sctx.imageSmoothingQuality = "high";
+      sctx.drawImage(img, (x0 - ox) / scale, (y0 - oy) / scale, (cols * cell) / scale, (rows * cell) / scale, 0, 0, cols, rows);
+      const px = sctx.getImageData(0, 0, cols, rows).data;
+      ctx.clearRect(0, 0, W, H);
+      const maxR = cell / 2;
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          const k = (j * cols + i) * 4;
+          const lum = (0.2126 * px[k] + 0.7152 * px[k + 1] + 0.0722 * px[k + 2]) / 255;
+          const r = maxR * (D.minDot + (1 - D.minDot) * Math.sqrt(lum));
+          if (r < 0.35) continue;
+          ctx.fillStyle = `rgb(${px[k]},${px[k + 1]},${px[k + 2]})`;
+          ctx.beginPath();
+          ctx.arc(x0 + (i + 0.5) * cell, y0 + (j + 0.5) * cell, r, 0, TAU);
+          ctx.fill();
+        }
+      }
+      const blur = D.startBlur * (1 - e);
+      canvas.style.filter = blur < 0.25 ? "none" : `blur(${blur.toFixed(2)}px)`;
+    };
+    const finish = () => { cancelAnimationFrame(raf); raf = 0; sized.disconnect(); canvas.style.filter = "none"; showPhoto(D.fadeMs); };
+    // Some browsers refuse to let a page read canvas pixels (Brave shields, pages opened from disk). Then skip the
+    // halftone and show the photo and the car straight away, instead of leaving the screen dark.
+    let failed = false;
+    const safeDraw = (e) => {
+      if (failed) return false;
+      try { draw(e); return true; }
+      catch (err) {
+        failed = true; console.warn("Dot matrix reveal: canvas pixels are blocked here; showing the photo.", err);
+        cancelAnimationFrame(raf); raf = 0; sized.disconnect(); canvas.style.filter = "none"; showPhoto(0);
+        return false;
+      }
+    };
+    const frame = (t) => {
+      raf = 0;
+      if (last) elapsed += Math.min(t - last, 100);
+      last = t;
+      const p = Math.min(elapsed / D.duration, 1);
+      progress = ease(p);
+      if (!safeDraw(progress)) return;
+      if (p >= 1) finish(); else raf = requestAnimationFrame(frame);
+    };
+    const sized = new ResizeObserver(() => {
+      dpr = Math.min(devicePixelRatio, 2);
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      minCell = Math.sqrt((canvas.width * canvas.height) / MAX_DOTS);
+      if (ready) safeDraw(progress);
+    });
+    img.decode().then(() => { ready = true; sized.observe(canvas); raf = requestAnimationFrame(frame); })
+      .catch(() => { console.warn("Dot matrix reveal: image did not load; showing the photo."); showPhoto(0); });
+  }
+}
+
+// ---------- Print: warped grid inside each paper box (portfolio-motion-effects 09, plain-HTML version) ----------
+const G = { cell: 56, radius: 220, strength: 36, lineColor: "rgba(46, 74, 114, 0.12)", lineWidth: 1, smoothing: 0.14, step: 8 };
+const makeGrid = (host) => {
+  const canvas = host.querySelector(".wg-canvas");
+  const ctx = canvas.getContext("2d");
+  let dpr = 1, raf = 0, visible = false, pointer = null, sx = 0, sy = 0, amount = 0;
+  const draw = () => {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = G.lineColor;
+    ctx.lineWidth = G.lineWidth * dpr;
+    const c = G.cell * dpr, R = G.radius * dpr, k = G.strength * dpr * amount;
+    const cx = sx * dpr, cy = sy * dpr, st = Math.max(2, G.step * dpr);
+    const align = Math.round(G.lineWidth * dpr) % 2 === 1 ? 0.5 : 0;
+    const ox = ((W / 2) % c) + align, oy = ((H / 2) % c) + align;
+    const warp = (px, py) => {
+      if (k === 0) return [px, py];
+      const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy);
+      if (d >= R || d < 0.001) return [px, py];
+      const core = Math.min(1, d / (Math.abs(k) * 1.5 + 1));
+      const f = (1 - d / R) ** 2 * k * core * (2 - core);
+      return [px + (dx / d) * f, py + (dy / d) * f];
+    };
+    ctx.beginPath();
+    for (let x = ox; x <= W; x += c) for (let y = 0; y <= H + st; y += st) { const [wx, wy] = warp(x, Math.min(y, H)); y === 0 ? ctx.moveTo(wx, wy) : ctx.lineTo(wx, wy); }
+    for (let y = oy; y <= H; y += c) for (let x = 0; x <= W + st; x += st) { const [wx, wy] = warp(Math.min(x, W), y); x === 0 ? ctx.moveTo(wx, wy) : ctx.lineTo(wx, wy); }
+    ctx.stroke();
+  };
+  const frame = () => {
+    raf = 0;
+    if (pointer) {
+      if (amount < 0.01) { sx = pointer.x; sy = pointer.y; }
+      sx += (pointer.x - sx) * G.smoothing; sy += (pointer.y - sy) * G.smoothing;
+    }
+    amount += ((pointer ? 1 : 0) - amount) * G.smoothing;
+    const settled = pointer ? Math.abs(pointer.x - sx) + Math.abs(pointer.y - sy) < 0.1 && amount > 0.999 : amount < 0.002;
+    if (settled) { if (pointer) { sx = pointer.x; sy = pointer.y; amount = 1; } else amount = 0; }
+    draw();
+    if (!settled) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (visible && !raf) raf = requestAnimationFrame(frame); };
+  const gridResize = new ResizeObserver(() => {
+    dpr = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    draw();
+  });
+  gridResize.observe(canvas);
+  if (!reduce) {
+    const local = (x, y) => { const r = host.getBoundingClientRect(); return { x: x - r.left, y: y - r.top }; };
+    const move = (e) => { pointer = local(e.clientX, e.clientY); wake(); };
+    const release = () => { pointer = null; wake(); };
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerdown", move);
+    host.addEventListener("pointerleave", release);
+    host.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") release(); });
+    host.addEventListener("pointercancel", release);
+    host.addEventListener("focusin", (e) => { const b = e.target.getBoundingClientRect(); pointer = local(b.left + b.width / 2, b.top + b.height / 2); wake(); });
+    host.addEventListener("focusout", release);
+    const gridSeen = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; } });
+    gridSeen.observe(host);
+  }
+};
+document.querySelectorAll(".box").forEach(makeGrid);
+
+// ---------- Botanical: book flip (portfolio-motion-effects 08, plain-HTML version; Web Animations instead of Motion) ----------
+{
+  const books = [
+    { title: "Missed-call text back", description: "Every missed call still gets an answer. Customers hear back in seconds instead of calling someone else.", color: "#6E2C2A" },
+    { title: "Appointment reminders", description: "Fewer no-shows, and no reminder calls to make. Customers can reschedule with a tap.", color: "#2B3A4F", height: 262 },
+    { title: "Quote follow-ups", description: "The nudge you always meant to send goes out on its own, right on time.", color: "#7D6A3E", width: 60 },
+    { title: "Review requests", description: "Happy customers get asked at the right moment, while the job is still fresh.", color: "#4A3B2A" },
+    { title: "Rebooking reminders", description: "Regulars hear from you right when they're due, with a link to book again.", color: "#3E5B48", height: 246 },
+  ];
+  const T_FLY = reduce ? 0 : 460, T_OPEN = reduce ? 0 : 520, T_FADE = reduce ? 120 : 180;
+  const shelf = document.getElementById("bf-shelf");
+  const dialog = document.getElementById("bf-dialog");
+  const book = document.getElementById("bf-book");
+  const cover = document.getElementById("bf-cover");
+  const closeBtn = document.getElementById("bf-close");
+  const spineH = (b, i) => b.height ?? 220 + ((i * 47) % 60);
+  const spineW = (b, i) => b.width ?? 46 + ((i * 29) % 18);
+  const spines = books.map((b, i) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "bf-spine";
+    el.setAttribute("aria-haspopup", "dialog");
+    Object.assign(el.style, { height: `${spineH(b, i)}px`, width: `${spineW(b, i)}px`, backgroundColor: b.color });
+    const t = document.createElement("span");
+    t.className = "bf-vertical";
+    t.textContent = b.title;
+    el.append(t);
+    el.addEventListener("click", () => openBook(i));
+    shelf.append(el);
+    return el;
+  });
+  let openIndex = null, phase = "idle", token = 0, anims = [];
+  const curve = "cubic-bezier(.45,0,.2,1)";
+  const page = book.querySelector(".bf-page");
+  const run = (el, frames, ms, easing = curve, delay = 0) => { const a = el.animate(frames, { duration: ms, easing, delay, fill: "forwards" }); anims.push(a); return a.finished; };
+  const T = (x, y, s, ry) => `translate3d(${x}px,${y}px,0) scale(${s}) rotateY(${ry}deg)`;
+  // Origin awareness + arcs: the book leaves from its own spine and travels on a curve, not a straight line
+  const flight = (i) => {
+    const r = spines[i].getBoundingClientRect();
+    const s = r.height / book.offsetHeight;
+    const dx = r.left + r.width / 2 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight / 2;
+    const lift = Math.min(160, Math.abs(dy) * 0.35 + 60);
+    return [{ transform: T(dx, dy, s, 90) }, { transform: T(dx * 0.42, dy * 0.42 - lift, (s + 1) / 2, 55), offset: 0.5 }, { transform: T(0, 0, 1, 0) }];
+  };
+  async function openBook(i) {
+    if (openIndex !== null) return;
+    const my = ++token; openIndex = i; phase = "flying"; anims.forEach((a) => a.cancel()); anims = [];
+    const b = books[i];
+    book.style.setProperty("--bf-color", b.color);
+    book.style.setProperty("--bf-depth", `${spineW(b, i)}px`);
+    document.getElementById("bf-spine-title").textContent = b.title;
+    const front = document.getElementById("bf-cover-front");
+    front.textContent = b.title;
+    const tag = document.createElement("small");
+    tag.textContent = "Make it Real";
+    front.append(tag);
+    document.getElementById("bf-title").textContent = b.title;
+    document.getElementById("bf-desc").textContent = b.description;
+    // Anticipation: the spine dips before the book leaves the shelf
+    if (!reduce) { try { await spines[i].animate([{ transform: "translateY(-16px)" }, { transform: "translateY(-5px)" }], { duration: 90, easing: "ease-in" }).finished; } catch {} }
+    if (my !== token) return;
+    dialog.showModal();
+    closeBtn.focus({ preventScroll: true });
+    page.style.opacity = "0";
+    run(dialog, [{ opacity: 0 }, { opacity: 1 }], T_FADE, "ease-out");
+    try { await run(book, flight(i), T_FLY); } catch { return; }
+    if (my !== token) return;
+    phase = "opening";
+    const half = book.offsetWidth / 2;
+    // Secondary action: the words appear a beat after the cover starts to swing
+    run(page, [{ opacity: 0 }, { opacity: 1 }], 240, "ease-out", T_OPEN * 0.55);
+    try {
+      await Promise.all([
+        run(cover, [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-180deg)" }], T_OPEN),
+        run(book, [{ transform: T(0, 0, 1, 0) }, { transform: T(half, 0, 1, 0) }], T_OPEN),
+      ]);
+    } catch { return; }
+    if (my === token) phase = "open";
+  }
+  const finishClose = (i) => {
+    dialog.close();
+    anims.forEach((a) => a.cancel()); anims = [];
+    for (const el of [book, cover, page, dialog]) { el.style.transform = ""; el.style.opacity = ""; }
+    openIndex = null; phase = "idle";
+    spines[i].focus({ preventScroll: true });
+  };
+  // Interruptible motion: closing works at any moment and heads back from wherever the book is
+  async function closeBook() {
+    if (openIndex === null || phase === "closing") return;
+    const my = ++token, i = openIndex, was = phase; phase = "closing";
+    anims.forEach((a) => { try { a.commitStyles(); } catch {} a.cancel(); }); anims = [];
+    try {
+      if (was === "flying") {
+        const start = flight(i)[0].transform;
+        run(dialog, [{ opacity: 0 }], T_FADE, "ease-in", Math.max(0, T_FLY * 0.6 - T_FADE));
+        await run(book, [{ transform: start }], T_FLY * 0.6);
+      } else {
+        await Promise.all([
+          run(cover, [{ transform: "rotateY(0deg)" }], T_OPEN * 0.8),
+          run(book, [{ transform: T(0, 0, 1, 0) }], T_OPEN * 0.8),
+          run(page, [{ opacity: 0 }], 120, "ease-out"),
+        ]);
+        if (my !== token) return;
+        run(dialog, [{ opacity: 0 }], T_FADE, "ease-in", Math.max(0, T_FLY - T_FADE));
+        await run(book, flight(i).reverse(), T_FLY); // back along the arc into its spot on the shelf
+      }
+    } catch { return; }
+    if (my === token) finishClose(i);
+  }
+  dialog.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; e.preventDefault(); closeBook(); });
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); closeBook(); });
+  dialog.addEventListener("click", (e) => { if (!book.contains(e.target)) closeBook(); });
+  closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closeBook(); });
+  dialog.addEventListener("close", () => {
+    if (openIndex === null) return;
+    token++;
+    anims.forEach((a) => a.cancel()); anims = [];
+    for (const el of [book, cover, page, dialog]) { el.style.transform = ""; el.style.opacity = ""; }
+    const i = openIndex; openIndex = null; phase = "idle";
+    spines[i].focus({ preventScroll: true });
+  });
+}
+
+// ---------- Contact: picking a look swaps the background and restyles the form ----------
+{
+  const sec = document.getElementById("contact");
+  const form = document.getElementById("ct-form");
+  const status = document.getElementById("ct-status");
+  const layerFor = { race: "race-dim", botanical: "botanical", print: "print" };
+  let reveal = null, lastPt = null;
+  sec.querySelector(".pick").addEventListener("pointerdown", (e) => { lastPt = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  const pickLook = (v, label) => {
+    const from = layers[sec.dataset.layer], to = layers[layerFor[v]];
+    // Interruptible: a new pick mid-reveal finishes the old one at once and starts from there
+    if (reveal) { reveal.cancel(); reveal = null; lastKey = ""; update(); }
+    sec.dataset.pick = v;
+    sec.dataset.layer = layerFor[v];
+    // Exaggeration: the chosen tile pops
+    if (label && !reduce) label.animate([{ transform: "scale(1)" }, { transform: "scale(1.05)" }, { transform: "scale(1)" }], { duration: 340, easing: "cubic-bezier(.34,1.45,.64,1)" });
+    if (reduce || from === to) { lastKey = ""; update(); return; }
+    // Origin awareness: the new look spreads out from the point that was clicked
+    let x = innerWidth / 2, y = innerHeight / 2;
+    if (lastPt && performance.now() - lastPt.t < 800) { x = lastPt.x; y = lastPt.y; }
+    else if (label) { const r = label.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    const yl = y + featherPx; // layers start a feather's height above the screen
+    const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(yl, innerHeight + featherPx - yl));
+    to.style.opacity = "1"; to.style.zIndex = "3"; to.style.transform = "";
+    reveal = to.animate([{ clipPath: `circle(0px at ${x}px ${yl}px)` }, { clipPath: `circle(${rad}px at ${x}px ${yl}px)` }], { duration: 650, easing: "cubic-bezier(.65,0,.25,1)" });
+    reveal.finished.then(() => { reveal = null; lastKey = ""; update(); }).catch(() => {});
+  };
+  form.addEventListener("change", (e) => { if (e.target.name === "style") pickLook(e.target.value, e.target.closest(".opt")); });
+  // ---- multi-step form: one question per screen, tap an answer to move on, typing only at the end ----
+  const steps = [...form.querySelectorAll(".wz-step")];
+  const wz = document.getElementById("wz"), done = document.getElementById("wz-done");
+  const back = document.getElementById("wz-back"), next = document.getElementById("wz-next"), send = document.getElementById("wz-send");
+  const count = document.getElementById("wz-count"), fill = document.getElementById("wz-fill");
+  let at = 0, auto = 0;
+  const answered = (i) => i === steps.length - 1 || !!steps[i].querySelector("input:checked");
+  const show = (i, dir = 1) => {
+    at = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((st, k) => { st.hidden = k !== at; });
+    count.textContent = `Step ${at + 1} of ${steps.length}`;
+    fill.style.width = `${((at + 1) / steps.length) * 100}%`;
+    back.hidden = at === 0;
+    const last = at === steps.length - 1;
+    next.hidden = last; send.hidden = !last;
+    next.disabled = !answered(at);
+    status.textContent = "";
+    if (!reduce) steps[at].animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+  };
+  // "click" rather than "change": tapping the answer that is already chosen (after going Back) still moves on
+  form.addEventListener("click", (e) => {
+    if (!e.target.matches || !e.target.matches(".wz-step input[type=radio]")) return;
+    next.disabled = false;
+    clearTimeout(auto);
+    auto = setTimeout(() => show(at + 1, 1), reduce ? 0 : 280); // a tap is enough: move on after a beat so the choice registers
+  });
+  next.addEventListener("click", () => { if (answered(at)) show(at + 1, 1); });
+  back.addEventListener("click", () => { clearTimeout(auto); show(at - 1, -1); });
+  document.getElementById("wz-again").addEventListener("click", () => {
+    form.querySelectorAll(".wz-step input").forEach((el) => { if (el.type === "radio") el.checked = false; else el.value = ""; });
+    done.hidden = true; wz.hidden = false; show(0);
+  });
+  show(0);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (at !== steps.length - 1) return; // Enter on an earlier step does nothing
+    const fd = new FormData(form);
+    if ((fd.get("website") || "").trim()) return; // spam trap: only bots fill the hidden field
+    const data = { style: fd.get("style") || "", needs: fd.get("needs") || "", site: fd.get("site") || "", goal: fd.get("goal") || "", when: fd.get("when") || "",
+      name: (fd.get("name") || "").trim(), business: (fd.get("business") || "").trim(), contact: (fd.get("contact") || "").trim(), message: (fd.get("message") || "").trim(),
+      page: location.href, sentAt: new Date().toString() };
+    if (!data.name || !data.contact) {
+      status.textContent = "Add your name and an email or phone so we can reach you.";
+      const field = data.name ? form.elements.contact : form.elements.name;
+      field.focus();
+      // Exaggeration: the missing field shakes so the problem reads at a glance
+      if (!reduce) field.animate([0, -8, 7, -5, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: "ease-out" });
+      return;
+    }
+    if (!FORM_ENDPOINT) { status.textContent = "This form isn't connected yet."; return; }
+    send.disabled = true; status.textContent = "Sending…";
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error(String(res.status));
+      document.getElementById("wz-who").textContent = data.name;
+      wz.hidden = true; done.hidden = false;
+      done.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); // the card gets shorter; keep the thanks in view
+    } catch {
+      status.textContent = "That didn't go through. Try again in a minute.";
+    } finally { send.disabled = false; }
+  });
+}
+
+// ---------- Entrances: staggering, arcs, squash and stretch, follow-through, peak-end ----------
+if (document.documentElement.classList.contains("motion")) {
+  const pick = (...sel) => [...new Set(sel.flatMap((q) => [...document.querySelectorAll(q)]))];
+  const rising = pick(".hero h1 > span", ".hero .lede", ".hero .acts", ".stripes", ".auto h2", ".auto .sub", ".rc-list li", ".rc-cta",
+    ".mk .col > :not(ol)", ".steps li", ".wb .box", ".wb .col > :not(canvas):not(.pr-cols)", ".pr-cols > div", ".ct .box", ".ct .col > :not(canvas):not(form)", ".ct .pick", ".ct .wz");
+  rising.forEach((el) => el.setAttribute("data-rise", ""));
+  // Plays each time something comes on screen. Coming back from above, it drops in instead of rising (origin awareness)
+  const enter = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, i) => {
+      const el = e.target;
+      if (el.classList.contains("in")) return;
+      if (!introDone && el.closest(".hero")) return; // the opening hands these over when it lifts
+      el.style.setProperty("--i", String(i));
+      el.classList.add("in");
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  // Once something is fully off screen, reset it quietly so it can play again
+  const leave = new IntersectionObserver((entries) => {
+    entries.filter((e) => !e.isIntersecting).forEach((e) => {
+      const el = e.target;
+      el.style.transition = "none";
+      el.classList.remove("in");
+      el.dataset.from = e.boundingClientRect.top < 0 ? "above" : "below";
+      void el.offsetWidth;
+      el.style.transition = "";
+    });
+  });
+  rising.forEach((el) => { enter.observe(el); leave.observe(el); });
+}
+
+update();
+}
+</script>
+</body>
+</html>
